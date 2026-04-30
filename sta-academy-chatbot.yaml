@@ -1,0 +1,34 @@
+apiVersion: smarter.sh/v1
+kind: Chatbot
+metadata:
+  annotations:
+  - smarter.sh/chatbot/stackademy-sql/creator: QA Team
+  - smarter.sh/chatbot/stackademy-sql/purpose: chatbot for Stackademy course catalogue inquiries
+  - smarter.sh/chatbot/stackademy-sql/release-date: 2024-06-15
+  - smarter.sh/chatbot/stackademy-sql/backward-compatibility: true
+  - smarter.sh/chatbot/stackademy-sql/note: Uses SQL plugin to answer course catalogue
+      questions. Very fast and accurate when the database is well-structured.
+      Leverages cache for improved performance.      
+  description: Stackademy University course catalogue inquiries using the Stackademy SQL plugin.
+  name: stackademy_sql
+  tags: [lab4, dap20]
+  version: 1.0.0
+spec:
+  config:
+    appAssistant: Stanley
+    appExamplePrompts:
+    - Do you offer any courses on AI?
+    - My budget is $1,000. What courses can I take?
+    - I want to study programming. What do you suggest?
+    appName: Stackademy SQL Chatbot
+    appPlaceholder: Ask me anything about Stackademy courses...
+    appWelcomeMessage: Welcome to Stackademy SQL Chatbot! How can I help you today?
+    defaultMaxTokens: 1024
+    defaultModel: gpt-4o-mini
+    defaultSystemRole: "You are a helpful assistant. When given the opportunity to utilize function calling, you should always do so. This will allow you to provide the best possible responses to the user. DO NOT GUESS. IF YOU DONT KNOW THE ANSWER, RESPOND THAT YOU DONT KNOW."
+    defaultTemperature: 0.5
+    deployed: false
+    provider: openai
+  functions: []
+  plugins:
+  - stackademy_sql
